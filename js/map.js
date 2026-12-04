@@ -349,7 +349,12 @@
     labelEls.forEach(function (L) {
       L.sb.textContent = A.subText(L.id, S.model);
       L.t.classList.toggle('off', !!route && !(L.id in onRoute));
+      /* текст появляется по шагам: подпись видна, когда поезд доехал до станции */
+      L.t.classList.toggle('ahead', !(L.id in onRoute) || onRoute[L.id] > S.idx);
     });
+    /* подписи митохондрии тоже появляются по шагам: у дыхательной цепи и у АТФ-синтазы */
+    svg.classList.toggle('r-s6', route === 'aerobic' && S.idx >= 5);
+    svg.classList.toggle('r-s7', route === 'aerobic' && S.idx >= 6);
     var ferment = route === 'lactic' || route === 'alcohol';
     svg.classList.toggle('ferment', ferment);
     /* Потоки и ротор двигаются не дольше --t-loop (WCAG 2.2.2), при брожении — стоят. */

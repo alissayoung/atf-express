@@ -580,6 +580,7 @@ h1 {
 .lbl-name { font-weight: 700; }
 .lbl-sub { font-weight: 500; fill: var(--ink-2); }
 .lbl.off { opacity: .35; }
+.lbl.ahead, .map[data-focus] .lbl.ahead { opacity: 0; }
 .zone { font-family: var(--f-text); font-weight: 700; letter-spacing: .14em; fill: var(--ink-2); pointer-events: none; }
 .zone--ims { letter-spacing: .02em; font-weight: 600; fill: var(--membrane); }
 
@@ -730,6 +731,10 @@ body.projector .fork__q { font-size: 24px; }
   .fork, .card.swap .card__grid, .hl-box { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Текст по шагам: подписи цепи и синтазы видны, когда поезд до них доехал (или включён фокус) */
+.map .flow-lbl, .map .note { transition: opacity var(--t-mid); }
+.map:not(.r-s6):not([data-focus]) .flow-lbl, .map:not(.r-s7):not([data-focus]) .note { opacity: 0; }
 
 </style>
 <style>
@@ -2303,7 +2308,12 @@ body.projector .blk__lead { font-size: 22px; }
     labelEls.forEach(function (L) {
       L.sb.textContent = A.subText(L.id, S.model);
       L.t.classList.toggle('off', !!route && !(L.id in onRoute));
+      /* текст появляется по шагам: подпись видна, когда поезд доехал до станции */
+      L.t.classList.toggle('ahead', !(L.id in onRoute) || onRoute[L.id] > S.idx);
     });
+    /* подписи митохондрии тоже появляются по шагам: у дыхательной цепи и у АТФ-синтазы */
+    svg.classList.toggle('r-s6', route === 'aerobic' && S.idx >= 5);
+    svg.classList.toggle('r-s7', route === 'aerobic' && S.idx >= 6);
     var ferment = route === 'lactic' || route === 'alcohol';
     svg.classList.toggle('ferment', ferment);
     /* Потоки и ротор двигаются не дольше --t-loop (WCAG 2.2.2), при брожении — стоят. */

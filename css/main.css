@@ -298,6 +298,7 @@ h1 {
 .lbl-name { font-weight: 700; }
 .lbl-sub { font-weight: 500; fill: var(--ink-2); }
 .lbl.off { opacity: .35; }
+.lbl.ahead, .map[data-focus] .lbl.ahead { opacity: 0; }
 .zone { font-family: var(--f-text); font-weight: 700; letter-spacing: .14em; fill: var(--ink-2); pointer-events: none; }
 .zone--ims { letter-spacing: .02em; font-weight: 600; fill: var(--membrane); }
 
@@ -448,3 +449,7 @@ body.projector .fork__q { font-size: 24px; }
   .fork, .card.swap .card__grid, .hl-box { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Текст по шагам: подписи цепи и синтазы видны, когда поезд до них доехал (или включён фокус) */
+.map .flow-lbl, .map .note { transition: opacity var(--t-mid); }
+.map:not(.r-s6):not([data-focus]) .flow-lbl, .map:not(.r-s7):not([data-focus]) .note { opacity: 0; }
