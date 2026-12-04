@@ -1,0 +1,121 @@
+/* АТФ-Экспресс — дизайн-токены.
+   Все цвета, шрифты, размеры, отступы и длительности анимаций — только здесь.
+   JS читает длительности отсюда же (getComputedStyle), чтобы не дублировать числа. */
+:root {
+  /* — бумага и текст — */
+  --paper:   #F7F5EF;
+  --paper-2: #EFEBE1;
+  --card:    #FFFFFF;
+  --ink:     #141821;   /* 16.3:1 на --paper */
+  --ink-2:   #4A5264;   /*  7.2:1 на --paper */
+  --rule:    #DCD7CB;
+
+  /* — линии метро — */
+  --l1: #0066CC;  /* Цитоплазма · гликолиз   5.1:1 на бумаге, белый текст на ней 5.6:1 */
+  --l2: #C2410C;  /* Митохондрия · матрикс    4.8:1, белый текст 5.2:1 */
+  --l3: #007A52;  /* Внутренняя мембрана      4.9:1, белый текст 5.4:1 */
+  --lf: #C81E3A;  /* Брожение (тупики)        5.2:1, белый текст 5.7:1 */
+
+  /* — смысловые цвета — */
+  --atp:      #F2B705;  /* АТФ везде: монеты, маркер-выделитель, S7 */
+  --atp-soft: #FCE7A1;
+  --atp-ink:  #5C4300;  /* текст на жёлтом — 5.1:1 */
+  --ims:      #E2EEE8;  /* межмембранное пространство */
+  --matrix:   #FBF0E2;  /* матрикс */
+  --membrane: #2F6B52;
+  --co2:      #5F6670;  /* 5.2:1 на матриксе */
+  --electron: #08708E;  /* поток e⁻; 5.0:1 на матриксе */
+  --hplus:    #D6336C;  /* поток H⁺ */
+  --plus:     #0E7A3E;
+  --minus:    #B42318;
+
+  /* — шрифты (Google Fonts, OFL, кириллица) — */
+  --f-head: "Onest", "Golos Text", system-ui, sans-serif;          /* только H1, 800 */
+  --f-text: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --f-hand: "Caveat", "Segoe Print", cursive;                      /* одна пометка */
+
+  /* — шкала размеров — */
+  --fs-h1:   clamp(32px, min(3.4vw, 6.2svh), 56px);
+  --fs-lead: clamp(16px, 1.25vw, 19px);
+  --fs-body: 16px;
+  --fs-sm:   14px;
+  --fs-xs:   12.5px;
+  --fs-num:  28px;
+  --lbl:     15px;   /* подписи станций на экране, в px — карта сама пересчитывает в единицы viewBox */
+  --lbl-sub: 14px;
+  --lbl-zone: 12px;
+
+  /* — сетка и отступы — */
+  --pad:     clamp(16px, 3.2vw, 48px);
+  --gap-1:   4px;
+  --gap-2:   8px;
+  --gap-3:   12px;
+  --gap-4:   16px;
+  --gap-5:   24px;
+  --gap-6:   32px;
+  --board-h: 64px;
+  --bar-h:   4px;
+  --card-h:  148px;
+  --dock-h:  64px;   /* нижняя панель на телефоне */
+  --sheet-h: 64px;   /* свёрнутая шторка станции на телефоне */
+  --radius:  10px;
+  --radius-lg: 16px;
+
+  /* — движение — */
+  --ease:     cubic-bezier(.45, 0, .25, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --t-fast:  180ms;
+  --t-mid:   360ms;
+  --t-move:  900ms;   /* базовая длительность перегона */
+  --t-dwell: 1700ms;  /* стоянка в автопоказе */
+  --t-coin:  700ms;   /* полёт монеты АТФ */
+  --t-count: 600ms;   /* счётчик на табло */
+  --t-glyph: 300ms;   /* смена облика пассажира */
+  --t-loop:  5000ms;  /* бесконечные циклы (потоки, ротор) — не дольше 5 с, WCAG 2.2.2 */
+
+  /* — блоки §40–46: цвет каждой «станции» на линии параграфов — */
+  --b40: var(--atp);
+  --b41: var(--l1);
+  --b42: var(--l2);
+  --b43: var(--ink-2);
+  --b44: var(--l1);
+  --b45: var(--membrane);
+  --b46: var(--l3);
+  --fs-h2:   clamp(28px, 2.6vw, 42px);
+  --blk-pad: clamp(56px, 8vw, 112px);   /* воздух между блоками */
+  --rail-w:  168px;
+  --stand-min: 0px;                     /* стенд по высоте содержимого */
+  --t-slow:  1200ms;                    /* разлом глюкозы, сборка молекулы */
+
+  --shadow: 0 1px 0 rgba(20,24,33,.06), 0 8px 24px -12px rgba(20,24,33,.22);
+}
+
+/* Режим проектора: крупнее подписи и текст, лид скрыт, автопоказ выключается. */
+body.projector {
+  --lbl: 19px;
+  --lbl-sub: 17px;
+  --lbl-zone: 14px;
+  --fs-body: 19px;
+  --fs-sm: 17px;
+  --fs-num: 34px;
+  --fs-h1: clamp(30px, min(3vw, 5.4svh), 48px);
+  --card-h: 172px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-mid: 1ms;
+    --t-move: 1ms;
+    --t-coin: 1ms;
+    --t-count: 1ms;
+    --t-glyph: 1ms;
+    --t-slow: 1ms;
+  }
+}
+
+/* Старые Safari (<15.4) без svh */
+@supports not (height: 1svh) {
+  :root { --fs-h1: clamp(32px, min(3.4vw, 6.2vh), 56px); }
+}

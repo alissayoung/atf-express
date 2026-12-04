@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Энергетический обмен клетки — АТФ-Экспресс · Биология 10 класс §40–46</title>
+<meta name="description" content="Интерактивная схема-метро энергетического обмена: проедь с глюкозой от гликолиза до АТФ-синтазы и посмотри, где появляется АТФ. Биология, 10 класс, §40–46.">
+<meta name="theme-color" content="#F7F5EF">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/blocks.css">
+</head>
+<body>
+<a class="skip" href="#stage">К схеме</a>
+
+<!-- Иконки (вместо эмодзи) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3.5 5h17v11h-17zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4.5H9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="board" id="board">
+  <div class="board__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="board__in">
+    <a class="logo" href="#top" aria-label="АТФ-Экспресс — в начало">
+      <svg class="logo__mark" viewBox="0 0 40 24" aria-hidden="true">
+        <path d="M4 16H14L20 8H30" fill="none" stroke="var(--l1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 8H30" fill="none" stroke="var(--l3)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="4" cy="16" r="3.4" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="33" cy="8" r="5" fill="var(--atp)" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <span class="logo__txt">АТФ-Экспресс</span>
+    </a>
+
+    <div class="meter" data-k="atp">
+      <span class="meter__lbl" id="meterLbl">АТФ<span class="meter__x"> сейчас</span></span>
+      <span class="meter__num" id="atpNow" aria-labelledby="meterLbl">0</span>
+      <span class="meter__delta" id="atpDelta" aria-hidden="true"></span>
+    </div>
+
+    <div class="total">
+      <button class="total__btn" id="totalBtn" type="button" aria-expanded="false" aria-controls="totalPop">
+        <span class="total__lbl">Итог</span> <b id="totalVal">38 / 2</b>
+        <svg class="ico ico--s" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="pop" id="totalPop" role="dialog" aria-labelledby="totalTitle" hidden>
+        <div class="pop__head">
+          <h2 class="pop__title" id="totalTitle">Сколько АТФ даёт 1 глюкоза</h2>
+          <div class="seg" role="group" aria-label="Модель подсчёта">
+            <button type="button" class="seg__b" data-model="school" aria-pressed="true">Школьная схема</button>
+            <button type="button" class="seg__b" data-model="modern" aria-pressed="false">Современная оценка</button>
+          </div>
+        </div>
+        <div class="pop__body" id="totalBody"></div>
+      </div>
+    </div>
+
+    <button class="route" id="routeChip" type="button" aria-haspopup="dialog">
+      <span class="route__dot" aria-hidden="true"></span>
+      <span class="route__txt"><span class="route__pre">Маршрут:</span> <span id="routeName">у развилки</span></span>
+    </button>
+
+    <nav class="mini" aria-label="Станции маршрута">
+      <ol class="mini__line" id="mini"></ol>
+      <span class="mini__now" id="miniNow" aria-hidden="true"></span>
+    </nav>
+
+    <div class="ctrl" id="ctrl">
+      <button class="btn btn--icon" id="prevBtn" type="button" aria-label="Предыдущая станция">
+        <svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>
+      </button>
+      <button class="btn btn--main" id="nextBtn" type="button">
+        <span id="nextTxt">Далее</span>
+        <svg class="ico" id="nextIco" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="btn btn--ghost" id="playBtn" type="button" aria-pressed="false">
+        <svg class="ico" id="playIco" aria-hidden="true"><use href="#i-play"/></svg>
+        <span class="btn__txt" id="playTxt">Автопоказ</span>
+      </button>
+      <button class="btn btn--ghost btn--icon btn--proj" id="projBtn" type="button" aria-pressed="false" aria-label="Режим проектора" title="Режим проектора: крупные подписи, листать кнопками ← → или пультом">
+        <svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="intro" id="intro">
+      <p class="eyebrow">Биология · 10 класс · §40–46 · учебник Очкур</p>
+      <h1 id="h1">Энергетический<br>обмен клетки</h1>
+      <p class="lead" id="lead"></p>
+      <button class="cta" id="cta" type="button">Поехали <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+
+    <div class="stage" id="stage" tabindex="-1">
+      <svg class="map" id="map" role="group" aria-label="Схема-метро энергетического обмена: линии цитоплазмы, матрикса митохондрии и внутренней мембраны. Станции — кнопки."></svg>
+
+      <div class="flows" role="group" aria-label="Что движется по схеме">
+        <span class="flows__lbl">Что движется:</span>
+        <button type="button" class="chip" data-flow="matter" aria-pressed="false"><i class="sw sw--matter"></i>вещество</button>
+        <button type="button" class="chip" data-flow="e" aria-pressed="false"><i class="sw sw--e"></i>e⁻</button>
+        <button type="button" class="chip" data-flow="h" aria-pressed="false"><i class="sw sw--h"></i>H⁺</button>
+        <button type="button" class="chip" data-flow="atp" aria-pressed="false"><i class="sw sw--atp"></i>АТФ</button>
+      </div>
+
+      <div class="fork" id="fork" role="dialog" aria-modal="false" aria-labelledby="forkQ" hidden>
+        <p class="fork__kicker">Развилка · ПВК</p>
+        <div class="fork__step" data-step="1">
+          <h2 class="fork__q" id="forkQ">Хватает кислорода?</h2>
+          <button type="button" class="fork__b" data-choice="aerobic" style="--c:var(--l2)">
+            <b>Да, O₂ хватает</b><span>→ в митохондрию</span>
+          </button>
+          <button type="button" class="fork__b" data-choice="no" style="--c:var(--lf)">
+            <b>Нет, O₂ мало</b><span>→ брожение</span>
+          </button>
+        </div>
+        <div class="fork__step" data-step="2" hidden>
+          <h2 class="fork__q" id="forkQ2">Кто сбраживает?</h2>
+          <button type="button" class="fork__b" data-choice="lactic" style="--c:var(--lf)">
+            <b>Мышцы при нагрузке, молочнокислые бактерии</b><span>→ молочная кислота</span>
+          </button>
+          <button type="button" class="fork__b" data-choice="alcohol" style="--c:var(--lf)">
+            <b>Дрожжи</b><span>→ спирт + CO₂</span>
+          </button>
+          <button type="button" class="fork__back" data-choice="back">← назад</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="card" id="card" aria-label="Текущая станция">
+      <button class="card__toggle" id="cardToggle" type="button" aria-expanded="false" aria-controls="cardMore">
+        <span class="badge" id="cBadge"></span>
+        <span class="card__name" id="cName"></span>
+        <span class="card__d" id="cDeltaS"></span>
+        <svg class="ico ico--s card__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="card__grid" id="cardMore">
+        <div class="card__col card__col--id">
+          <span class="badge" id="cBadge2"></span>
+          <h2 class="card__title" id="cTitle"></h2>
+          <p class="card__cargo"><span class="card__k">Едет:</span> <span id="cCargo"></span></p>
+        </div>
+        <div class="card__col card__col--io">
+          <p class="card__k" id="cWhere"></p>
+          <p class="card__io" id="cIo"></p>
+        </div>
+        <div class="card__col card__col--atp">
+          <p class="card__k">АТФ на станции</p>
+          <p class="card__delta" id="cDelta"></p>
+          <p class="card__bal" id="cBal"></p>
+        </div>
+        <div class="card__col card__col--tip">
+          <p class="card__k card__k--tip">Для контрольной</p>
+          <p class="card__tip" id="cTip"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div class="trip" id="trip">
+    <nav class="rail" aria-label="Параграфы">
+      <p class="rail__title">Маршрут по учебнику</p>
+      <ol class="rail__list">
+        <li style="--bc:var(--b40)"><a href="#p40"><i></i><b>§40</b><span>АТФ</span></a></li>
+        <li style="--bc:var(--b41)"><a href="#p41"><i></i><b>§41</b><span>Гликолиз</span></a></li>
+        <li style="--bc:var(--b42)"><a href="#p42"><i></i><b>§42</b><span>Кислородный этап</span></a></li>
+        <li style="--bc:var(--b43)"><a href="#p43"><i></i><b>§43</b><span>Метаболизм</span></a></li>
+        <li style="--bc:var(--b44)"><a href="#p44"><i></i><b>§44</b><span>Три этапа</span></a></li>
+        <li style="--bc:var(--b45)"><a href="#p45"><i></i><b>§45</b><span>Митохондрия</span></a></li>
+        <li style="--bc:var(--b46)"><a href="#p46"><i></i><b>§46</b><span>Синтез АТФ</span></a></li>
+        <li style="--bc:var(--ink)"><a href="#quiz"><i></i><b>Тест</b><span>Проездной</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="trip__main">
+      <!-- §40 -->
+      <section class="blk" id="p40" style="--bc:var(--b40)" aria-labelledby="h40">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§40</span>
+          <div>
+            <p class="blk__kicker">§40 · Строение и функции АТФ</p>
+            <h2 id="h40">АТФ — монета клетки</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead"><a class="gl" href="#g-atp" data-g="atp">АТФ</a> — универсальный источник и переносчик энергии. В молекуле <a class="gl" href="#g-adenine" data-g="adenine">аденин</a>, <a class="gl" href="#g-ribose" data-g="ribose">рибоза</a> и три остатка фосфорной кислоты.</p>
+            <p>Между фосфатами — <a class="gl" href="#g-macro" data-g="macro">макроэргические связи</a>. При гидролизе АТФ выделяется энергия.</p>
+            <p class="big-num"><b>30,5</b> <span>кДж/моль — гидролиз АТФ до АДФ<br>в стандартных условиях</span></p>
+            <p class="note">АТФ почти не копится: её всё время тратят и снова собирают — это <a class="gl" href="#g-phos" data-g="phos">фосфорилирование</a>.</p>
+            <p class="xfer"><span class="xfer__lbl">Пересадка</span> <button type="button" class="xfer__b" data-goto="S7" style="--c:var(--l3)">где рождается АТФ → «АТФ-синтаза»</button></p>
+          </div>
+          <div class="blk__stage" id="st40" aria-label="Интерактив: гидролиз АТФ"></div>
+        </div>
+      </section>
+
+      <!-- §41 -->
+      <section class="blk blk--flip" id="p41" style="--bc:var(--b41)" aria-labelledby="h41">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§41</span>
+          <div>
+            <p class="blk__kicker">§41 · Бескислородный этап распада глюкозы</p>
+            <h2 id="h41">Гликолиз: вложить 2, получить 4</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead"><a class="gl" href="#g-glycolysis" data-g="glycolysis">Гликолиз</a> идёт в цитоплазме без кислорода: глюкоза (6 атомов C) распадается на две <a class="gl" href="#g-pvk" data-g="pvk">ПВК</a> по 3 C.</p>
+            <p>Сначала клетка тратит АТФ на активацию глюкозы, потом получает больше. Ещё образуются 2 НАДН — <a class="gl" href="#g-nad" data-g="nad">НАД</a> уносит электроны и водород.</p>
+            <p class="note">Без кислорода дальше идёт <a class="gl" href="#g-ferment" data-g="ferment">брожение</a>. Оно возвращает НАД⁺, и гликолиз продолжается. Но этап малоэффективен: много энергии остаётся в продуктах распада.</p>
+            <p class="xfer"><span class="xfer__lbl">Пересадка</span>
+              <button type="button" class="xfer__b" data-goto="F1" style="--c:var(--lf)">мышцы → молочная кислота</button>
+              <button type="button" class="xfer__b" data-goto="F2" style="--c:var(--lf)">дрожжи → спирт + CO₂</button></p>
+          </div>
+          <div class="blk__stage" id="st41" aria-label="Интерактив: собери баланс гликолиза"></div>
+        </div>
+      </section>
+
+      <!-- §42 -->
+      <section class="blk" id="p42" style="--bc:var(--b42)" aria-labelledby="h42">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§42</span>
+          <div>
+            <p class="blk__kicker">§42 · Аэробный этап распада глюкозы</p>
+            <h2 id="h42">До углекислого газа и воды</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead"><a class="gl" href="#g-aerobic" data-g="aerobic">Аэробное дыхание</a> — полное окисление органических веществ с участием кислорода. Идёт преимущественно в митохондриях и даёт много энергии.</p>
+            <p>Кислород — <a class="gl" href="#g-acceptor" data-g="acceptor">конечный акцептор</a> электронов: вместе с ними и протонами он даёт воду.</p>
+            <ol class="mini-route" aria-label="Четыре стадии — станции на схеме">
+              <li style="--c:var(--l2)"><button type="button" data-goto="S4"><i></i><span><b>Окисление ПВК</b> → ацетил-КоА, CO₂, НАДН</span></button></li>
+              <li style="--c:var(--l2)"><button type="button" data-goto="S5"><i></i><span><b>Цикл Кребса</b> → CO₂, НАДН, ФАДН₂, немного АТФ</span></button></li>
+              <li style="--c:var(--l3)"><button type="button" data-goto="S6"><i></i><span><b>Дыхательная цепь</b> → протонный градиент</span></button></li>
+              <li style="--c:var(--l3)"><button type="button" data-goto="S7"><i></i><span><b>Окислительное фосфорилирование</b> → АТФ</span></button></li>
+            </ol>
+            <p class="note">На 1 молекулу глюкозы по школьной схеме: кислородный этап — <b>36 АТФ</b>, вместе с гликолизом — 38. Современная оценка общего выхода — около 30–32.</p>
+          </div>
+          <div class="blk__stage" id="st42" aria-label="Интерактив: уравняй уравнение дыхания"></div>
+        </div>
+      </section>
+
+      <!-- §43 -->
+      <section class="blk blk--flip" id="p43" style="--bc:var(--b43)" aria-labelledby="h43">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§43</span>
+          <div>
+            <p class="blk__kicker">§43 · Виды метаболизма</p>
+            <h2 id="h43">Строить и разбирать</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead"><a class="gl" href="#g-metabolism" data-g="metabolism">Метаболизм</a> — все химические реакции организма. Он состоит из двух противоположных, но взаимосвязанных процессов.</p>
+            <p><a class="gl" href="#g-anabolism" data-g="anabolism">Анаболизм</a> строит сложное из простого и тратит энергию. <a class="gl" href="#g-catabolism" data-g="catabolism">Катаболизм</a> расщепляет сложное до простого, а выделившаяся энергия запасается в АТФ.</p>
+            <p class="note"><a class="gl" href="#g-autotroph" data-g="autotroph">Автотрофы</a> синтезируют органические вещества из неорганических, <a class="gl" href="#g-heterotroph" data-g="heterotroph">гетеротрофы</a> используют готовые. Все реакции обмена регулируют <a class="gl" href="#g-enzyme" data-g="enzyme">ферменты</a>.</p>
+          </div>
+          <div class="blk__stage" id="st43" aria-label="Интерактив: разведи термины по линиям"></div>
+        </div>
+      </section>
+
+      <!-- §44 -->
+      <section class="blk" id="p44" style="--bc:var(--b44)" aria-labelledby="h44">
+        <header class="blk__head">
+          <span class="blk__bullet blk__bullet--tri" aria-hidden="true">§44</span>
+          <div>
+            <p class="blk__kicker">§44 · Этапы энергетического обмена</p>
+            <h2 id="h44">Три этапа: 0, 2, 36</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead"><a class="gl" href="#g-energyex" data-g="energyex">Энергетический обмен</a> — расщепление органических веществ с выделением энергии. Три этапа, и только два из них дают АТФ.</p>
+            <figure class="burn" aria-labelledby="burnCap">
+              <svg viewBox="0 0 300 120" class="burn__svg" aria-hidden="true">
+                <path class="burn__fire" d="M14 22 H70 V100 H140"/>
+                <path class="burn__steps" d="M160 22 H182 V38 H204 V54 H226 V70 H248 V86 H270 V100 H290"/>
+                <text x="14" y="118">горение</text><text x="160" y="118">в клетке</text>
+              </svg>
+              <figcaption id="burnCap"><a class="gl" href="#g-biooxid" data-g="biooxid">Биологическое окисление</a> идёт постепенно, при участии ферментов и относительно низкой температуре — в отличие от горения.</figcaption>
+            </figure>
+          </div>
+          <div class="blk__stage" id="st44" aria-label="Интерактив: проведи поезд по трём этапам"></div>
+        </div>
+      </section>
+
+      <!-- §45 -->
+      <section class="blk blk--flip" id="p45" style="--bc:var(--b45)" aria-labelledby="h45">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§45</span>
+          <div>
+            <p class="blk__kicker">§45 · Структурные компоненты митохондрий</p>
+            <h2 id="h45">Митохондрия изнутри</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead">Двумембранный органоид, «энергетическая станция» клетки: главная работа — синтез АТФ.</p>
+            <p><a class="gl" href="#g-semiauto" data-g="semiauto">Полуавтономна</a>: собственная кольцевая ДНК и рибосомы, размножается делением, но зависит от генов ядра. По теории <a class="gl" href="#g-symbio" data-g="symbio">симбиогенеза</a> её предки — древние аэробные бактерии.</p>
+            <p class="note">Особенно много митохондрий в клетках <b>сердца, мышц, печени и почек</b> — там высокие энергетические потребности.</p>
+          </div>
+          <div class="blk__stage" id="st45" aria-label="Интерактив: детали митохондрии"></div>
+        </div>
+      </section>
+
+      <!-- §46 -->
+      <section class="blk" id="p46" style="--bc:var(--b46)" aria-labelledby="h46">
+        <header class="blk__head">
+          <span class="blk__bullet" aria-hidden="true">§46</span>
+          <div>
+            <p class="blk__kicker">§46 · Как устроен синтез АТФ</p>
+            <h2 id="h46">Насос и турбина</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead">Энергия электронов переносит H⁺ через внутреннюю мембрану. Мембрана почти непроницаема для протонов, и в матрикс они возвращаются через АТФ-синтазу — она синтезирует АТФ. Это <a class="gl" href="#g-chemiosmosis" data-g="chemiosmosis">хемиосмос</a>.</p>
+            <ol class="steps" id="steps46">
+              <li data-s="1"><span>НАДН и ФАДН₂ отдают электроны в дыхательную цепь</span></li>
+              <li data-s="2"><span>электроны идут от переносчика к переносчику</span></li>
+              <li data-s="3"><span>их энергия переносит H⁺ из матрикса в межмембранное пространство</span></li>
+              <li data-s="4"><span>возникает <a class="gl" href="#g-gradient" data-g="gradient">электрохимический градиент</a></span></li>
+              <li data-s="5"><span>H⁺ возвращаются в матрикс через АТФ-синтазу</span></li>
+              <li data-s="6"><span>энергия движения H⁺ идёт на синтез АТФ из АДФ и фосфата</span></li>
+              <li data-s="7"><span>кислород принимает электроны, образуется вода</span></li>
+            </ol>
+            <p class="note">Чем больше крист, тем больше площадь внутренней мембраны и способность синтезировать АТФ.</p>
+          </div>
+          <div class="blk__stage" id="st46" aria-label="Интерактив: насос протонов и АТФ-синтаза"></div>
+        </div>
+      </section>
+
+      <!-- Самотест -->
+      <section class="blk blk--quiz" id="quiz" style="--bc:var(--ink)" aria-labelledby="hq">
+        <header class="blk__head">
+          <span class="blk__bullet blk__bullet--ticket" aria-hidden="true">✓</span>
+          <div>
+            <p class="blk__kicker">Самотест · §40–46</p>
+            <h2 id="hq">Пробей проездной</h2>
+          </div>
+        </header>
+        <p class="blk__lead blk__lead--wide">12 вопросов. За каждый верный ответ в билете пробивается клетка.<span class="kbd-hint"> Отвечать можно клавишами 1, 2, 3.</span></p>
+        <div class="quiz" id="quizBox"></div>
+      </section>
+
+      <!-- Словарь -->
+      <section class="blk blk--dict" id="dict" aria-labelledby="hd">
+        <header class="blk__head">
+          <span class="blk__bullet blk__bullet--dict" aria-hidden="true">А–Я</span>
+          <div>
+            <p class="blk__kicker">Повторить перед контрольной</p>
+            <h2 id="hd">Словарь маршрута</h2>
+          </div>
+        </header>
+        <dl class="dict" id="dictList"></dl>
+      </section>
+
+      <footer class="foot">
+        <p>Источник: конспект по учебнику «Биология, 10 класс» (Очкур), §40–46. Цифры 38 АТФ — школьная схема, ≈30–32 — современная оценка.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="glpop" id="glPop" role="dialog" aria-modal="false" aria-labelledby="glTerm" hidden>
+    <p class="glpop__term" id="glTerm"></p>
+    <p class="glpop__def" id="glDef"></p>
+    <p class="glpop__par" id="glPar"></p>
+  </div>
+</main>
+
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/blocks/b40.js"></script>
+<script src="js/blocks/b41.js"></script>
+<script src="js/blocks/b42.js"></script>
+<script src="js/blocks/b43.js"></script>
+<script src="js/blocks/b44.js"></script>
+<script src="js/blocks/b45.js"></script>
+<script src="js/blocks/b46.js"></script>
+<script src="js/blocks/quiz.js"></script>
+</body>
+</html>
