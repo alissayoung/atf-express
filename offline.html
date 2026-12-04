@@ -876,6 +876,46 @@ body.projector .fork__q { font-size: 24px; }
 .shake { animation: shake var(--t-mid) var(--ease); }
 @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 
+/* ───────────── Два поезда: с кислородом и без ───────────── */
+.blk--wide .blk__body { grid-template-columns: minmax(0, 1fr); gap: var(--gap-5); }
+.blk--wide .blk__text { max-width: 62ch; }
+.blk__bullet--race { font-size: 17px; }
+.lanes { display: grid; gap: var(--gap-4); }
+.lane { display: grid; grid-template-columns: 190px minmax(0, 1fr) 96px; gap: var(--gap-4); align-items: center;
+  padding: 10px 14px; border-radius: var(--radius); background: var(--paper); }
+.lane__name { display: grid; gap: 2px; }
+.lane__name b { font-size: var(--fs-sm); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.lane__name b::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--lc); }
+.lane__now { font-size: var(--fs-xs); color: var(--ink-2); min-height: 2.6em; }
+.lane__n { font: 600 clamp(32px, 3vw, 44px)/1 var(--f-num); text-align: right; font-variant-numeric: tabular-nums; }
+.lane__n small { display: block; font: 600 var(--fs-xs)/1.4 var(--f-text); color: var(--ink-2); }
+.lane--o2 { --lc: var(--l3); }
+.lane--no { --lc: var(--lf); }
+.lane.dead .lane__now { color: var(--minus); font-weight: 600; }
+.lane-svg .seg { fill: none; stroke-width: 10; stroke-linecap: round; }
+.lane-svg .lst { fill: var(--card); stroke-width: 4; }
+.lane-svg .d { font: 600 calc(13px * var(--u, 1)) var(--f-num); fill: var(--ink-2); text-anchor: middle; }
+.lane-svg .d.plus { fill: var(--plus); }
+.lane-svg .d.minus { fill: var(--minus); }
+.lane-svg .cap { fill: var(--lf); }
+.lane-svg .train { transition: transform var(--t-move) var(--ease); }
+.lane-svg .train rect { fill: var(--ink); }
+.lane-svg .train circle { fill: var(--atp); }
+.versus { display: grid; gap: 8px; }
+.versus__row { display: grid; grid-template-columns: 120px 1fr 48px; gap: 10px; align-items: center; font-size: var(--fs-sm); font-weight: 600; }
+.versus__bar { height: 18px; border-radius: 9px; background: var(--paper-2); overflow: hidden; }
+.versus__bar i { display: block; height: 100%; border-radius: 9px; background: var(--lc); transform-origin: left center; transform: scaleX(0);
+  transition: transform var(--t-slow) var(--ease-out); }
+.versus__row b { font: 600 var(--fs-num)/1 var(--f-num); text-align: right; }
+.versus__say { font-size: var(--fs-lead); font-weight: 600; }
+
+/* ───────────── Подсветка места на стенде (из теста) ───────────── */
+.spot-ring { position: absolute; z-index: 55; pointer-events: none; border-radius: 14px; border: 4px solid var(--atp);
+  box-shadow: 0 0 0 4px rgba(242,183,5,.25); }
+.back-q { position: fixed; z-index: 46; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 2px solid var(--ink); background: var(--atp); color: var(--atp-ink); font-weight: 700; font-size: var(--fs-sm); box-shadow: var(--shadow); }
+.explain .sb { justify-self: start; }
+
 /* ───────────── §40 АТФ ───────────── */
 .atp-name { display: flex; align-items: baseline; gap: var(--gap-3); flex-wrap: wrap; }
 .atp-name b { font: 600 clamp(36px, 3.4vw, 48px)/1 var(--f-num); letter-spacing: -.02em; }
@@ -1173,6 +1213,10 @@ body.projector .blk__lead { font-size: 22px; }
 /* ───────────── Телефон ───────────── */
 @media (max-width: 759px) {
   :root { --stand-min: 0px; }
+  .lane { grid-template-columns: 1fr auto; grid-template-areas: "name n" "svg svg"; padding: 10px; gap: 6px 10px; }
+  .lane__name { grid-area: name; } .lane__n { grid-area: n; } .lane-svg { grid-area: svg; }
+  .versus__row { grid-template-columns: 96px 1fr 40px; }
+  .back-q { bottom: calc(72px + env(safe-area-inset-bottom)); }
   .coef { grid-template-columns: 40px auto 40px; }
   .coef button { width: 40px; height: 40px; }
   .term__btns { grid-template-columns: 1fr 1fr; }
@@ -1365,6 +1409,7 @@ body.projector .blk__lead { font-size: 22px; }
     <nav class="rail" aria-label="Параграфы">
       <p class="rail__title">Маршрут по учебнику</p>
       <ol class="rail__list">
+        <li style="--bc:var(--l3)"><a href="#race"><i></i><b>38 : 2</b><span>Два поезда</span></a></li>
         <li style="--bc:var(--b40)"><a href="#p40"><i></i><b>§40</b><span>АТФ</span></a></li>
         <li style="--bc:var(--b41)"><a href="#p41"><i></i><b>§41</b><span>Гликолиз</span></a></li>
         <li style="--bc:var(--b42)"><a href="#p42"><i></i><b>§42</b><span>Кислородный этап</span></a></li>
@@ -1377,6 +1422,23 @@ body.projector .blk__lead { font-size: 22px; }
     </nav>
 
     <div class="trip__main">
+      <!-- Итог схемы: с кислородом и без -->
+      <section class="blk blk--wide" id="race" style="--bc:var(--l3)" aria-labelledby="hr">
+        <header class="blk__head">
+          <span class="blk__bullet blk__bullet--race" aria-hidden="true">O₂</span>
+          <div>
+            <p class="blk__kicker">Итог схемы · §41, §42, §44</p>
+            <h2 id="hr">Два поезда: 38 против 2</h2>
+          </div>
+        </header>
+        <div class="blk__body">
+          <div class="blk__text">
+            <p class="blk__lead">Одна глюкоза — два маршрута. С кислородом поезд доезжает до АТФ-синтазы, без кислорода упирается в тупик брожения.</p>
+          </div>
+          <div class="blk__stage" id="stRace" aria-label="Интерактив: два поезда — с кислородом и без"></div>
+        </div>
+      </section>
+
       <!-- §40 -->
       <section class="blk" id="p40" style="--bc:var(--b40)" aria-labelledby="h40">
         <header class="blk__head">
@@ -3068,6 +3130,46 @@ body.projector .blk__lead { font-size: 22px; }
     setTimeout(function () { el.classList.remove('shake'); }, 400);
   };
 
+  /* ───────── Подсветка места на стенде (переход из теста) ───────── */
+  var ring = null, ringT = 0, backBtn = null, backTo = null;
+  function clearSpot() { clearTimeout(ringT); if (ring) { ring.remove(); ring = null; } }
+  function hideBack() { if (backBtn) { backBtn.remove(); backBtn = null; } }
+  B.spot = function (el, returnTo, label) {
+    if (!el) return;
+    clearSpot();
+    el.scrollIntoView({ behavior: B.reduced() ? 'auto' : 'smooth', block: 'center' });
+    backTo = returnTo || null;
+    if (backTo && !backBtn) {
+      backBtn = B.h('button', { type: 'button', class: 'back-q', text: '← ' + (label || 'к вопросу') });
+      backBtn.addEventListener('click', function () {
+        var t = backTo; hideBack(); clearSpot();
+        if (t) { t.scrollIntoView({ behavior: B.reduced() ? 'auto' : 'smooth', block: 'center' }); var f = t.querySelector('button:not(:disabled), a'); if (f) f.focus({ preventScroll: true }); }
+      });
+      document.body.appendChild(backBtn);
+    }
+    /* рамка рисуется, когда прокрутка закончилась */
+    setTimeout(function () {
+      var r = el.getBoundingClientRect(), pad = 8;
+      ring = B.h('div', { class: 'spot-ring', 'aria-hidden': 'true' });
+      ring.style.left = (r.left + window.scrollX - pad) + 'px'; ring.style.top = (r.top + window.scrollY - pad) + 'px';
+      ring.style.width = (r.width + pad * 2) + 'px'; ring.style.height = (r.height + pad * 2) + 'px';
+      document.body.appendChild(ring);
+      B.anim(ring, [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none', offset: .3 }, { opacity: .55 }, { opacity: 1 }],
+        { duration: 1400, iterations: 2 });
+      ringT = setTimeout(clearSpot, 6000);
+      var f = el.matches && el.matches('button, a, input, [tabindex]') ? el : el.querySelector && el.querySelector('button:not(:disabled), input, [tabindex="0"]');
+      if (f) f.focus({ preventScroll: true });
+    }, B.reduced() ? 50 : 700);
+  };
+  B.backVisible = function () { return !!backBtn; };
+  /* вернулся к тесту сам — кнопка «к вопросу» больше не нужна */
+  if ('IntersectionObserver' in window) {
+    var qz = B.$('quiz');
+    if (qz) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && backBtn && !ring) hideBack(); });
+    }, { threshold: 0.35 }).observe(qz);
+  }
+
   /* ───────── Переход на станцию схемы ───────── */
   B.goMap = function (id) {
     var hero = document.querySelector('.hero');
@@ -3256,6 +3358,139 @@ body.projector .blk__lead { font-size: 22px; }
   });
   document.addEventListener('mouseout', function (e) {
     if (e.target.closest && e.target.closest('.gl[data-g]')) clearTimeout(hoverT);
+  });
+})();
+
+</script>
+<script>
+/* Итог схемы — «Два поезда»: одна глюкоза, с кислородом и без. Счётчики растут одновременно: 38 против 2. */
+(function () {
+  'use strict';
+  var A = window.ATF, B = A.blocks, h = B.h, s = B.s;
+  var root = B.$('stRace'); if (!root) return;
+
+  /* [название станции, ΔАТФ, x на дорожке] — цифры школьной схемы, как на первом экране */
+  var O2 = [['Глюкоза', 0, 24], ['Активация', -2, 104], ['Гликолиз', 4, 184], ['ПВК → ацетил-КоА', 0, 264],
+            ['Цикл Кребса', 2, 344], ['Дыхательная цепь', 0, 424], ['АТФ-синтаза', 34, 520]];
+  var NO = [['Глюкоза', 0, 24], ['Активация', -2, 104], ['Гликолиз', 4, 184], ['Брожение', 0, 264]];
+  var COL_O2 = ['var(--l1)', 'var(--l1)', 'var(--l2)', 'var(--l2)', 'var(--l3)', 'var(--l3)'];
+  var COL_NO = ['var(--l1)', 'var(--l1)', 'var(--lf)'];
+
+  function laneSvg(st, cols, dead) {
+    var svg = s('svg', { class: 'stand-svg lane-svg', viewBox: '0 0 560 64', 'aria-hidden': 'true' });
+    for (var i = 0; i < st.length - 1; i++) {
+      svg.appendChild(s('path', { class: 'seg', d: 'M' + st[i][2] + ' 22 H' + st[i + 1][2], stroke: cols[i] }));
+    }
+    if (dead) svg.appendChild(s('rect', { class: 'cap', x: st[st.length - 1][2] + 12, y: 8, width: 8, height: 28, rx: 3 }));
+    st.forEach(function (p, i) {
+      svg.appendChild(s('circle', { class: 'lst', cx: p[2], cy: 22, r: 8, stroke: cols[Math.max(0, i - 1)] }));
+      if (p[1]) svg.appendChild(s('text', { class: 'd ' + (p[1] > 0 ? 'plus' : 'minus'), x: p[2], y: 56, text: (p[1] > 0 ? '+' : '−') + Math.abs(p[1]) }));
+      else if (dead && i === st.length - 1) svg.appendChild(s('text', { class: 'd', x: p[2], y: 56, text: '0' }));
+    });
+    var tr = s('g', { class: 'train' });
+    tr.appendChild(s('rect', { x: -15, y: 13, width: 30, height: 18, rx: 6 }));
+    tr.appendChild(s('circle', { cx: 0, cy: 22, r: 5 }));
+    tr.style.transform = 'translateX(' + st[0][2] + 'px)';
+    svg.appendChild(tr);
+    return { svg: svg, train: tr };
+  }
+  function lane(cls, title, st, cols, dead) {
+    var now = h('span', { class: 'lane__now', text: 'Глюкоза · старт' });
+    var num = h('span', { text: '0' });
+    var L = laneSvg(st, cols, dead);
+    var el = h('div', { class: 'lane ' + cls, role: 'group', 'aria-label': title }, [
+      h('div', { class: 'lane__name' }, [h('b', { text: title }), now]),
+      L.svg,
+      h('div', { class: 'lane__n' }, [num, h('small', { text: 'АТФ' })])
+    ]);
+    B.fit(L.svg);
+    return { el: el, now: now, num: num, train: L.train, st: st, sum: 0 };
+  }
+  var a = lane('lane--o2', 'С кислородом', O2, COL_O2, false);
+  var b = lane('lane--no', 'Без кислорода', NO, COL_NO, true);
+
+  var go = h('button', { type: 'button', class: 'sb sb--main', text: 'Пустить поезда' });
+  var again = h('button', { type: 'button', class: 'sb', text: 'Заново', disabled: true });
+  function vrow(name, cls) {
+    var bar = h('i'), n = h('b', { text: '—' });
+    var row = h('div', { class: 'versus__row ' + cls }, [h('span', { text: name }), h('span', { class: 'versus__bar' }, [bar]), n]);
+    return { row: row, bar: bar, n: n };
+  }
+  var va = vrow('С кислородом', 'lane--o2'), vb = vrow('Без кислорода', 'lane--no');
+  var vsay = h('p', { class: 'versus__say', text: 'Нажми «Пустить поезда» — оба выедут одновременно.' });
+  var note = h('p', { class: 'model-note', text: 'Школьная схема, на 1 молекулу глюкозы. По современной оценке с кислородом выходит около 30–32 АТФ — всё равно во много раз больше.' });
+
+  root.appendChild(h('div', { class: 'lanes' }, [a.el, b.el]));
+  root.appendChild(h('div', { class: 'sbar' }, [go, again]));
+  root.appendChild(h('div', { class: 'versus', 'aria-hidden': 'true' }, [va.row, vb.row]));
+  root.appendChild(vsay);
+  root.appendChild(note);
+
+  var gen = 0;
+  function show(L, i, quiet) {
+    var p = L.st[Math.min(i, L.st.length - 1)];
+    var dead = i >= L.st.length;
+    if (!dead) {
+      L.sum += p[1];
+      L.train.style.transform = 'translateX(' + p[2] + 'px)';
+      L.now.textContent = p[0] + (p[1] ? ' · ' + (p[1] > 0 ? '+' : '−') + Math.abs(p[1]) : '');
+      L.num.textContent = String(L.sum);
+      if (p[1] && !quiet) {
+        var r = L.num.getBoundingClientRect();
+        B.popAt(root, r.left + r.width / 2, r.top, (p[1] > 0 ? '+' : '−') + Math.abs(p[1]), p[1] < 0 ? 'pop-up--heat' : '');
+      }
+    }
+    if (L === b && i >= NO.length - 1) {
+      L.el.classList.add('dead');
+      L.now.textContent = 'Брожение — тупик: НАД⁺ вернулся, новых АТФ нет';
+    }
+  }
+  function reset() {
+    gen++;
+    [a, b].forEach(function (L) {
+      L.sum = 0; L.num.textContent = '0'; L.now.textContent = 'Глюкоза · старт'; L.el.classList.remove('dead');
+      L.train.style.transform = 'translateX(' + L.st[0][2] + 'px)';
+    });
+    va.bar.style.transform = vb.bar.style.transform = 'scaleX(0)';
+    va.n.textContent = vb.n.textContent = '—';
+    vsay.textContent = 'Нажми «Пустить поезда» — оба выедут одновременно.';
+    go.disabled = false; again.disabled = true;
+  }
+  function finish() {
+    va.n.textContent = String(a.sum); vb.n.textContent = String(b.sum);
+    va.bar.style.transform = 'scaleX(1)';
+    vb.bar.style.transform = 'scaleX(' + (b.sum / a.sum).toFixed(3) + ')';
+    vsay.innerHTML = 'С кислородом — <b>' + a.sum + ' АТФ</b>, без кислорода — <b>' + b.sum + '</b>. В ' + (a.sum / b.sum) + ' раз больше из той же глюкозы.';
+    B.say('Финиш. С кислородом ' + a.sum + ' АТФ, без кислорода ' + b.sum + '. В ' + (a.sum / b.sum) + ' раз больше.');
+    go.disabled = false; again.disabled = false; again.focus({ preventScroll: true });
+  }
+  function run() {
+    reset();
+    var g = gen; go.disabled = true;
+    B.say('Поезда поехали.');
+    var steps = O2.length - 1;
+    if (B.reduced()) {
+      for (var j = 1; j <= steps; j++) { show(a, j, true); show(b, j, true); }
+      finish(); return;
+    }
+    var i = 1, T = A.ms('--t-move') + 350;
+    (function tick() {
+      if (g !== gen) return;
+      show(a, i); show(b, i);
+      if (i >= steps) { setTimeout(function () { if (g === gen) finish(); }, T); return; }
+      i++; setTimeout(tick, T);
+    })();
+  }
+  go.addEventListener('click', run);
+  again.addEventListener('click', function () { reset(); go.focus({ preventScroll: true }); });
+  B.stands = B.stands || {};
+  B.stands.race = { run: run, reset: reset, laneNo: b.el, laneO2: a.el };
+
+  /* появление: дорожки выезжают по очереди */
+  B.once(root, function () {
+    [a.el, b.el].forEach(function (el, i) {
+      B.anim(el, [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: i * 140, fill: 'backwards' });
+    });
   });
 })();
 
@@ -4347,6 +4582,28 @@ body.projector .blk__lead { font-size: 22px; }
     ['Как называется образование АТФ за счёт энергии протонного градиента?', ['Хемиосмос', 'Брожение', 'Гликолиз'], 0,
       'Хемиосмос — образование АТФ за счёт энергии протонного градиента: H⁺ возвращаются в матрикс через АТФ-синтазу.', 'p46']
   ];
+  /* Куда показать при ошибке: [подпись кнопки, функция → элемент (может перевести стенд в нужное состояние)] */
+  function q$(sel) { return document.querySelector(sel); }
+  function st44(v) { var r = q$('#st44 .range'); if (r) { r.value = v; r.dispatchEvent(new Event('input')); } return q$('#st44 .stage3'); }
+  function st45(part) {
+    var ex = q$('#st45 .mode button'); if (ex && ex.getAttribute('aria-pressed') !== 'true') ex.click();
+    var g = q$('#st45 [data-part="' + part + '"]'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return q$('#st45 .info');
+  }
+  var SPOT = [
+    ['молекула АТФ, §40', function () { return q$('#st40 svg'); }],
+    ['30,5 кДж/моль, §40', function () { return q$('#p40 .big-num'); }],
+    ['стенд §40: «Вернуть фосфат»', function () { var b = q$('#st40 .sb:not(.sb--main)'); return b; }],
+    ['стенд §44: цитоплазма', function () { return st44(2); }],
+    ['стенд §41: баланс фаз', function () { return q$('#st41 .slots'); }],
+    ['«Два поезда»: брожение', function () { return q$('#stRace .lane--no'); }],
+    ['стенд §46: кислород', function () { return q$('#st46 .switch'); }],
+    ['стенд §44: кислородный этап', function () { return st44(3); }],
+    ['стенд §43: анаболизм', function () { return q$('#st43 .depot--ana'); }],
+    ['стенд §44: подготовительный этап', function () { return st44(1); }],
+    ['стенд §45: кольцевая ДНК', function () { return st45('dna'); }],
+    ['стенд §46: АТФ-синтаза', function () { return q$('#steps46 li[data-s="5"]') && q$('#st46 svg'); }]
+  ];
   var PAR = { p40: '§40', p41: '§41', p42: '§42', p43: '§43', p44: '§44', p45: '§45', p46: '§46' };
 
   /* ── билет ── */
@@ -4414,10 +4671,14 @@ body.projector .blk__lead { font-size: 22px; }
     var nextB = h('button', { type: 'button', class: 'sb sb--main', text: last ? 'Итог' : 'Дальше →' });
     nextB.addEventListener('click', function () { if (last) finish(); else { pos++; show(); focusFirst(); } });
     var link = h('a', { href: '#' + q[4], text: 'перечитать ' + PAR[q[4]] });
-    card.appendChild(h('div', { class: 'explain' }, [
-      h('p', { html: '<b>' + (ok ? 'Верно.' : 'Не так.') + '</b> ' + q[3] }),
-      h('p', {}, [link])
-    ]));
+    var kids = [h('p', { html: '<b>' + (ok ? 'Верно.' : 'Не так.') + '</b> ' + q[3] })];
+    if (!ok && SPOT[qi]) {
+      var sp = h('button', { type: 'button', class: 'sb sb--sm', text: 'Показать на стенде → ' + SPOT[qi][0] });
+      sp.addEventListener('click', function () { B.spot(SPOT[qi][1](), box, 'к вопросу ' + (qi + 1)); });
+      kids.push(sp);
+    }
+    kids.push(h('p', {}, [link]));
+    card.appendChild(h('div', { class: 'explain' }, kids));
     card.appendChild(h('div', { class: 'sbar' }, [nextB]));
     B.say((ok ? 'Верно. ' : 'Не так. Правильно: ' + q[1][q[2]] + '. ') + q[3]);
     nextB.focus({ preventScroll: true });

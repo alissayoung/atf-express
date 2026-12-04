@@ -31,6 +31,28 @@
     ['Как называется образование АТФ за счёт энергии протонного градиента?', ['Хемиосмос', 'Брожение', 'Гликолиз'], 0,
       'Хемиосмос — образование АТФ за счёт энергии протонного градиента: H⁺ возвращаются в матрикс через АТФ-синтазу.', 'p46']
   ];
+  /* Куда показать при ошибке: [подпись кнопки, функция → элемент (может перевести стенд в нужное состояние)] */
+  function q$(sel) { return document.querySelector(sel); }
+  function st44(v) { var r = q$('#st44 .range'); if (r) { r.value = v; r.dispatchEvent(new Event('input')); } return q$('#st44 .stage3'); }
+  function st45(part) {
+    var ex = q$('#st45 .mode button'); if (ex && ex.getAttribute('aria-pressed') !== 'true') ex.click();
+    var g = q$('#st45 [data-part="' + part + '"]'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return q$('#st45 .info');
+  }
+  var SPOT = [
+    ['молекула АТФ, §40', function () { return q$('#st40 svg'); }],
+    ['30,5 кДж/моль, §40', function () { return q$('#p40 .big-num'); }],
+    ['стенд §40: «Вернуть фосфат»', function () { var b = q$('#st40 .sb:not(.sb--main)'); return b; }],
+    ['стенд §44: цитоплазма', function () { return st44(2); }],
+    ['стенд §41: баланс фаз', function () { return q$('#st41 .slots'); }],
+    ['«Два поезда»: брожение', function () { return q$('#stRace .lane--no'); }],
+    ['стенд §46: кислород', function () { return q$('#st46 .switch'); }],
+    ['стенд §44: кислородный этап', function () { return st44(3); }],
+    ['стенд §43: анаболизм', function () { return q$('#st43 .depot--ana'); }],
+    ['стенд §44: подготовительный этап', function () { return st44(1); }],
+    ['стенд §45: кольцевая ДНК', function () { return st45('dna'); }],
+    ['стенд §46: АТФ-синтаза', function () { return q$('#steps46 li[data-s="5"]') && q$('#st46 svg'); }]
+  ];
   var PAR = { p40: '§40', p41: '§41', p42: '§42', p43: '§43', p44: '§44', p45: '§45', p46: '§46' };
 
   /* ── билет ── */
@@ -98,10 +120,14 @@
     var nextB = h('button', { type: 'button', class: 'sb sb--main', text: last ? 'Итог' : 'Дальше →' });
     nextB.addEventListener('click', function () { if (last) finish(); else { pos++; show(); focusFirst(); } });
     var link = h('a', { href: '#' + q[4], text: 'перечитать ' + PAR[q[4]] });
-    card.appendChild(h('div', { class: 'explain' }, [
-      h('p', { html: '<b>' + (ok ? 'Верно.' : 'Не так.') + '</b> ' + q[3] }),
-      h('p', {}, [link])
-    ]));
+    var kids = [h('p', { html: '<b>' + (ok ? 'Верно.' : 'Не так.') + '</b> ' + q[3] })];
+    if (!ok && SPOT[qi]) {
+      var sp = h('button', { type: 'button', class: 'sb sb--sm', text: 'Показать на стенде → ' + SPOT[qi][0] });
+      sp.addEventListener('click', function () { B.spot(SPOT[qi][1](), box, 'к вопросу ' + (qi + 1)); });
+      kids.push(sp);
+    }
+    kids.push(h('p', {}, [link]));
+    card.appendChild(h('div', { class: 'explain' }, kids));
     card.appendChild(h('div', { class: 'sbar' }, [nextB]));
     B.say((ok ? 'Верно. ' : 'Не так. Правильно: ' + q[1][q[2]] + '. ') + q[3]);
     nextB.focus({ preventScroll: true });

@@ -83,6 +83,46 @@
     setTimeout(function () { el.classList.remove('shake'); }, 400);
   };
 
+  /* ───────── Подсветка места на стенде (переход из теста) ───────── */
+  var ring = null, ringT = 0, backBtn = null, backTo = null;
+  function clearSpot() { clearTimeout(ringT); if (ring) { ring.remove(); ring = null; } }
+  function hideBack() { if (backBtn) { backBtn.remove(); backBtn = null; } }
+  B.spot = function (el, returnTo, label) {
+    if (!el) return;
+    clearSpot();
+    el.scrollIntoView({ behavior: B.reduced() ? 'auto' : 'smooth', block: 'center' });
+    backTo = returnTo || null;
+    if (backTo && !backBtn) {
+      backBtn = B.h('button', { type: 'button', class: 'back-q', text: '← ' + (label || 'к вопросу') });
+      backBtn.addEventListener('click', function () {
+        var t = backTo; hideBack(); clearSpot();
+        if (t) { t.scrollIntoView({ behavior: B.reduced() ? 'auto' : 'smooth', block: 'center' }); var f = t.querySelector('button:not(:disabled), a'); if (f) f.focus({ preventScroll: true }); }
+      });
+      document.body.appendChild(backBtn);
+    }
+    /* рамка рисуется, когда прокрутка закончилась */
+    setTimeout(function () {
+      var r = el.getBoundingClientRect(), pad = 8;
+      ring = B.h('div', { class: 'spot-ring', 'aria-hidden': 'true' });
+      ring.style.left = (r.left + window.scrollX - pad) + 'px'; ring.style.top = (r.top + window.scrollY - pad) + 'px';
+      ring.style.width = (r.width + pad * 2) + 'px'; ring.style.height = (r.height + pad * 2) + 'px';
+      document.body.appendChild(ring);
+      B.anim(ring, [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none', offset: .3 }, { opacity: .55 }, { opacity: 1 }],
+        { duration: 1400, iterations: 2 });
+      ringT = setTimeout(clearSpot, 6000);
+      var f = el.matches && el.matches('button, a, input, [tabindex]') ? el : el.querySelector && el.querySelector('button:not(:disabled), input, [tabindex="0"]');
+      if (f) f.focus({ preventScroll: true });
+    }, B.reduced() ? 50 : 700);
+  };
+  B.backVisible = function () { return !!backBtn; };
+  /* вернулся к тесту сам — кнопка «к вопросу» больше не нужна */
+  if ('IntersectionObserver' in window) {
+    var qz = B.$('quiz');
+    if (qz) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && backBtn && !ring) hideBack(); });
+    }, { threshold: 0.35 }).observe(qz);
+  }
+
   /* ───────── Переход на станцию схемы ───────── */
   B.goMap = function (id) {
     var hero = document.querySelector('.hero');
